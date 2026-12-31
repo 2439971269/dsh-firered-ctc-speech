@@ -1,0 +1,10 @@
+- insert:
+    - id: speech-to-text-firered-ctc
+      name: '@local/dsh-firered-ctc-speech'
+      config:
+        dataRoot: !!js dshHomePath('speech-to-text', 'firered-ctc')
+        providerId: firered-aed-local
+        variant: aed
+- id: speech-to-text
+  config:
+    defaultProvider: firered-aed-local

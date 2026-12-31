@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FireRedASR2 语音输入",
+    "description": "更准确的本地语音识别（FireRedASR2-AED，中英文及 20 多种方言），并自动恢复标点，用于 DSH 语音输入。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

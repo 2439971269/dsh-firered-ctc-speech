@@ -1,0 +1,6 @@
+node_modules/
+*.log
+_perf*.mjs
+_ab.mjs
+_test_*.mjs
+.DS_Store

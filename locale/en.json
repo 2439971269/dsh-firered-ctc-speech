@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FireRedASR2 voice input",
+    "description": "More accurate local speech recognition (FireRedASR2-AED, Mandarin and English, 20+ dialects) with automatic punctuation restore for DSH voice input.",
+    "detail": "docs/DETAIL.md"
+  }
+}
