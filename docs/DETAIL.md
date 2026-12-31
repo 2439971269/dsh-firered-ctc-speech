@@ -4,9 +4,9 @@ A local speech-to-text provider for DSH voice input that replaces the bundled Se
 
 ## Features
 
-- Adds a local provider, **FireRedASR2-AED (INT8)**, next to the bundled SenseVoiceSmall provider in the voice-input settings.
+- Adds local providers **FireRedASR2-AED (CUDA FP32 / INT8)** next to the bundled SenseVoiceSmall provider; uses CUDA FP32 when a CUDA-enabled runtime and FP32 model are present, otherwise INT8 CPU (v1.3.0).
 - Uses FireRedASR2-AED: its autoregressive attention encoder-decoder carries a language model, so it decodes whole sentences instead of picking characters acoustically — far fewer homophone errors and context-unrelated words (CTC reads `TODAY` as `DAY IS`, `频繁` as `平繁`, `会守法` as `可守法`).
-- Mandarin, English and 20+ dialect accents; fully offline CPU inference.
+- Mandarin, English and 20+ dialect accents; fully offline inference: INT8 on CPU, optional CUDA FP32 on GPU (provide the runtime and FP32 model yourself, see README).
 - Restores punctuation and sentence breaks with `sherpa-onnx-punct-ct-transformer-zh-en-vocab272727` (INT8).
 - Set `variant: ctc` in the provider config to fall back to FireRedASR2-CTC (no autoregressive LM, about twice as fast).
 
@@ -27,7 +27,7 @@ Downloads try the configured sources (Hugging Face, hf-mirror) and verify each f
 ## Usage
 
 1. **Settings → 语音输入**.
-2. Choose **FireRedASR2-AED (INT8)** as the provider.
+2. Choose **FireRedASR2-AED (CUDA FP32)** (when GPU resources are ready) or **FireRedASR2-AED (INT8)** as the provider.
 3. Record once: the model is prepared on first use, then each recording just wakes the recognizer.
 
 The bundled **SenseVoiceSmall** provider stays available as a fallback.
@@ -35,6 +35,6 @@ The bundled **SenseVoiceSmall** provider stays available as a fallback.
 ## Limitations
 
 - Fixed Chinese/English model (no Japanese/Korean mode).
-- CPU inference: a 7–8 s recording takes about 4–5 s (4 threads), roughly twice CTC; about 2.4 GB memory.
+- CPU INT8 inference: a 7–8 s recording takes about 2–4.5 s (4 threads); about 2.4 GB memory. GPU CUDA FP32 takes about 0.5–1.3 s with ~5.7 GB peak VRAM (bring your own CUDA sherpa-onnx build, CUDA 13/cuDNN 9 DLLs and ~4.7 GB FP32 model). warmOnStart: true and idleTimeoutMs: 0 preload at startup and stay resident.
 - The language model works within one recording; it does not read the preceding conversation.
 - Fully offline after first preparation; audio never leaves the machine.

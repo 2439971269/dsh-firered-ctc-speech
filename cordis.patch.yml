@@ -5,6 +5,8 @@
         dataRoot: !!js dshHomePath('speech-to-text', 'firered-ctc')
         providerId: firered-aed-local
         variant: aed
+        warmOnStart: true
+        idleTimeoutMs: 0
 - id: speech-to-text
   config:
     defaultProvider: firered-aed-local

@@ -44,5 +44,31 @@
       "bytes": 79172,
       "sha256": "1bc613de2112d257e61a349c3e72d1b1a9cf19c33d3ca954197ad2171e5ea07b"
     }
+  },
+  "aedFp32": {
+    "encoder": {
+      "name": "encoder.onnx",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-zh_en-2026-02-26/resolve/main/encoder.onnx",
+      "bytes": 696607,
+      "sha256": "26b73ad336ef17ec79a778d5e5021c2d40d246a497fc603b0e092a5a5cbe2fb9"
+    },
+    "decoder": {
+      "name": "decoder.onnx",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-zh_en-2026-02-26/resolve/main/decoder.onnx",
+      "bytes": 1584394636,
+      "sha256": "c67df92a5dcccec7d0f6b1527706c9f08d21ca18ca37b7b29f32cc68801c6c51"
+    },
+    "weights": {
+      "name": "encoder.weights",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-zh_en-2026-02-26/resolve/main/encoder.weights",
+      "bytes": 3103167616,
+      "sha256": "6774fd9b68017f4ddd3dcf3bbb34c791f5825cfa04f306cd0b120223c2c13053"
+    },
+    "tokens": {
+      "name": "tokens.txt",
+      "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-zh_en-2026-02-26/resolve/main/tokens.txt",
+      "bytes": 79172,
+      "sha256": "1bc613de2112d257e61a349c3e72d1b1a9cf19c33d3ca954197ad2171e5ea07b"
+    }
   }
 }

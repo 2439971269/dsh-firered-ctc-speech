@@ -4,9 +4,9 @@
 
 ## 功能
 
-- 在语音输入设置里新增本地提供方 **FireRedASR2-AED (INT8)**，与内置 SenseVoiceSmall 并列。
+- 在语音输入设置里新增本地提供方 **FireRedASR2-AED (CUDA FP32 / INT8)**，与内置 SenseVoiceSmall 并列；检测到 CUDA 运行时与 FP32 模型时自动用 GPU，否则回退 INT8 CPU（v1.3.0）。
 - 使用 FireRedASR2-AED：自回归 attention encoder-decoder 解码器自带语言模型，能把整句读完后再出字，明显减少"同音异字"和与上下文无关的乱词（例如 CTC 把 `TODAY` 认成 `DAY IS`、把 `频繁` 认成 `平繁`、把 `会守法` 认成 `可守法`）。
-- 支持普通话、英文与 20 多种方言口音；完全离线、纯 CPU 推理。
+- 支持普通话、英文与 20 多种方言口音；完全离线推理：CPU 用 INT8 模型，可选 GPU CUDA FP32（需自行准备运行时与模型，见 README）。
 - 用 `sherpa-onnx-punct-ct-transformer-zh-en-vocab272727`（INT8）恢复标点和断句。
 - 需要更快时可在配置里把 `variant` 改回 `ctc`（FireRedASR2-CTC，无自回归语言模型，速度约快一倍）。
 
@@ -27,7 +27,7 @@
 ## 使用方法
 
 1. 打开 **设置 → 语音输入**。
-2. 提供方选择 **FireRedASR2-AED (INT8)**。
+2. 提供方选择 **FireRedASR2-AED (CUDA FP32)**（GPU 就绪时）或 **FireRedASR2-AED (INT8)**（CPU）。
 3. 录一次音：首次会准备模型，之后每次只是唤醒识别器。
 
 内置的 **SenseVoiceSmall** 仍然保留、可随时切回。
@@ -35,7 +35,7 @@
 ## 限制
 
 - 模型固定为中文和英文（没有日、韩模式）。
-- CPU 推理：7–8 秒的录音约需 4–5 秒（4 线程），约为 CTC 的两倍；内存约 2.4 GB。
+- CPU INT8 推理：7–8 秒录音约需 2–4.5 秒（4 线程），内存约 2.4 GB；GPU CUDA FP32 推理约 0.5–1.3 秒，显存峰值约 5.7 GB（需自行准备 CUDA 版 sherpa-onnx、CUDA 13/cuDNN 9 DLL 与约 4.7 GB FP32 模型）。warmOnStart: true 与 idleTimeoutMs: 0 可在启动时预热并常驻。
 - 语言模型只在单次录音内部起作用，不会读取整段对话上文。
 - 首次准备后完全离线，音频不会离开本机。
 - 模型为 Apache-2.0（FireRedTeam/FireRedASR2-AED）；标点模型遵循其 sherpa-onnx 发布条款。
