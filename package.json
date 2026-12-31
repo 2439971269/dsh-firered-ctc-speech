@@ -1,7 +1,7 @@
 {
   "name": "@local/dsh-firered-ctc-speech",
   "description": "Local FireRedASR2 speech-to-text provider for DSH voice input, with punctuation restore",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "icon": "./icon.svg",
   "type": "module",

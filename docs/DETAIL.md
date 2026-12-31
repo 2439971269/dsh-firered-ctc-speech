@@ -32,6 +32,10 @@ Downloads try the configured sources (Hugging Face, hf-mirror) and verify each f
 
 The bundled **SenseVoiceSmall** provider stays available as a fallback.
 
+## Settings
+
+The plugin detail page's **Settings** tab has a 「语音模型设置」 card: a **VAD silence threshold** slider (0.30–1.50 s, default 0.5 s) and a **preload-on-start** switch (`warmOnStart`). Values persist in `dataRoot/settings.json` and override config defaults. Changing the VAD threshold restarts a warm worker (about 6–10 s).
+
 ## Limitations
 
 - Fixed Chinese/English model (no Japanese/Korean mode).
